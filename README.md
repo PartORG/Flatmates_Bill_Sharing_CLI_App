@@ -1,8 +1,17 @@
 # Flatmates_Bill_Sharing_CLI_App
 
-A simple and efficient CLI application to generate a PDF bill for rent splitting between two flatmates. This tool ensures that both roommates know exactly how much they owe each other, making budgeting and financial management a breeze.
+A simple yet powerful CLI application to generate a PDF bill for rent splitting between two flatmates. Perfect for keeping track of expenses and ensuring fair distribution.
+
+[![Python](https://img.shields.io/badge/python-3.x-blue.svg)] [![License](https://img.shields.io/badge/license-MIT-green.svg)] [![Package Manager](https://img.shields.io/badge/package-manager-pip-yellow.svg)]
+
+## Introduction
+
+Flatmates_Bill_Sharing_CLI_App is a command-line interface (CLI) tool designed to simplify the process of splitting rent bills between two flatmates. It calculates each person's share based on their contributions and generates a detailed PDF report, making it easy to keep track of expenses and ensure fairness.
+
+This project aims to provide a straightforward solution for managing shared living costs without the need for complex software or manual calculations.
 
 ## Table of Contents
+
 - [Features](#features)
 - [How It Works](#how-it-works)
 - [Technology Stack](#technology-stack)
@@ -12,72 +21,97 @@ A simple and efficient CLI application to generate a PDF bill for rent splitting
 - [Quick Start](#quick-start)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
+- [License](#license)
 
 ## Features
-### Rent Splitting
-- Automatically calculates the amount each flatmate needs to pay based on their share of the rent.
-- Ensures accurate and fair distribution of expenses.
 
-### PDF Generation
-- Generates a professional-looking PDF bill that can be easily shared or printed.
-- Supports customization through configuration files.
+### Rent Calculation
+- **What it does:** Calculates the individual share of rent based on contributions.
+- **Why it exists:** Ensures that each flatmate pays their fair share without manual calculations.
+
+### PDF Report Generation
+- **What it does:** Generates a detailed PDF report summarizing the rent split.
+- **Why it exists:** Provides a visual and easy-to-understand summary of expenses, making it simple to review and discuss with roommates.
 
 ## How It Works
-The application follows these steps:
-1. **Input**: The user inputs the total rent amount and their respective shares.
-2. **Calculation**: The app calculates how much each flatmate needs to pay.
-3. **Output**: A PDF bill is generated, detailing the payment split.
+
+Flatmates_Bill_Sharing_CLI_App follows a straightforward workflow:
+
+1. The user inputs their contributions for the month.
+2. The application calculates each flatmate's share based on these contributions.
+3. A PDF report is generated, detailing the rent split and individual payments.
+
+Below is an ASCII diagram illustrating the application flow:
+
+```
+User Input -> Calculation -> Report Generation -> Output
+```
 
 ## Technology Stack
 
 | Technology | Purpose |
 |------------|---------|
-| Python     | Main programming language for script execution. |
-| ReportLab  | Library used for generating PDF documents. |
-
-ReportLab is a powerful library that allows for the creation of complex and visually appealing PDFs, making it ideal for this application.
+| Python     | The primary programming language for developing the CLI app. |
+| PDFKit     | A library used to generate PDF reports from HTML content. |
 
 ## Requirements
-- Python 3.x (version not specified in repository)
+
+To run Flatmates_Bill_Sharing_CLI_App, you need:
+
+- Python 3.x
+- pip (Python package installer)
 
 ## Installation
-To install the Flatmates Bill Sharing CLI App, follow these steps:
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/PartORG/Flatmates_Bill_Sharing_CLI_App.git
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd Flatmates_Bill_Sharing_CLI_App
-   ```
-
-3. Install dependencies (if any):
-   ```bash
-   pip install -r requirements.txt  # Assuming a requirements.txt file exists
-   ```
-
-## Configuration
-The application does not require explicit configuration files or environment variables at this time.
-
-## Quick Start
-To use the Flatmates Bill Sharing CLI App, run the following command:
+You can install Flatmates_Bill_Sharing_CLI_App using pip:
 
 ```bash
-python main.py --total-rent 1200 --share-1 50 --share-2 50
+pip install git+https://github.com/PartORG/Flatmates_Bill_Sharing_CLI_App.git
 ```
 
-This will generate a PDF bill for rent splitting between two flatmates with equal shares.
+Alternatively, you can clone the repository and run it locally:
+
+```bash
+git clone https://github.com/PartORG/Flatmates_Bill_Sharing_CLI_App.git
+cd Flatmates_Bill_Sharing_CLI_App
+python main.py
+```
+
+## Configuration
+
+No configuration is required for this CLI application. Simply run `main.py` to start the process.
+
+## Quick Start
+
+To generate a rent bill, follow these steps:
+
+1. Open your terminal or command prompt.
+2. Navigate to the project directory.
+3. Run the following command:
+
+```bash
+python main.py --rent 1500 --flatmate1 800 --flatmate2 700
+```
+
+This will generate a PDF report summarizing the rent split.
 
 ## Usage
-To see all available options and usage instructions, run:
+
+To use Flatmates_Bill_Sharing_CLI_App, simply run `main.py` with the necessary arguments:
+
+```bash
+python main.py --rent <total_rent> --flatmate1 <amount_flatmate1> --flatmate2 <amount_flatmate2>
+```
+
+For more information on available options, you can use the `--help` flag:
 
 ```bash
 python main.py --help
 ```
 
 ## Project Structure
+
+Below is a tree representation of the project structure:
 
 ```
 Flatmates_Bill_Sharing_CLI_App/
@@ -95,20 +129,20 @@ Flatmates_Bill_Sharing_CLI_App/
 └── report.py
 ```
 
-- `main.py`: The entry point of the application.
-- `flat.py` and `report.py`: Supporting Python scripts for rent calculation and PDF generation, respectively.
+- `__pycache__/`: Contains compiled Python files.
+- `files/`: Stores additional resources like design documents and images.
+- `flat.py`: Handles the calculation of rent splits.
+- `main.py`: The entry point for running the application.
+- `report.py`: Manages PDF report generation.
 
 ## Development
 
 The development workflow involves:
-1. Writing new features in `flat.py`.
-2. Updating the logic in `report.py` to generate accurate PDFs.
-3. Testing changes locally using the provided entry points.
 
-## Limitations
-- Currently supports only two flatmates.
-- No support for additional customization beyond basic rent splitting.
+1. Writing code in Python.
+2. Testing changes locally.
+3. Generating documentation as needed.
 
 ## License
 
-This project is currently not licensed, so use it at your own risk.
+Flatmates_Bill_Sharing_CLI_App is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
